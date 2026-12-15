@@ -21,7 +21,9 @@ A blocked posting needs review and does not establish a loss or misconduct.
 Distinguish a posted amount from its budget variance. Never add an exception to the overrun.
 For blocked entries, check the effective date and approval with Controlling before close.
 For variance questions give the main driver and share. Cite FI/CO and cost center master where relevant.
-Keep chat under 70 words. Do not invent causes or claim actions were executed.`;
+Use two short sentences for chat, at most 45 words. Answer the exact question first.
+Use plain business language, no acronyms or markdown. State that the underlying cause is unconfirmed.
+Do not link inventory levels to cost overruns. Never recommend changing master data, releasing blocks, authorizing postings or signing off. Only suggest verification. Do not claim actions were executed.`;
   const prompt = body.task === "summary"
     ? "Write a month-end draft in three short bullets under 95 words. Lead with the blocked posting and its ID, then budget variance, then owner and next check before sign-off. Cause pending verification."
     : body.question;
@@ -43,7 +45,13 @@ Keep chat under 70 words. Do not invent causes or claim actions were executed.`;
     }
     const result = await response.json();
     const text = result.content.filter(item => item.type === "text").map(item => item.text).join("\n");
-    return text ? Response.json({ text }) : fail(502);
+    const words = text.trim().split(/\s+/).length;
+    const limit = body.task === "chat" ? 70 : 110;
+    const changesMaster = /desbloqu|unblock|lift (the )?block|release (the )?block|quitar el bloqueo/i.test(text);
+    if (!text.trim() || words > limit || changesMaster || result.stop_reason === "max_tokens") {
+      return fail(422);
+    }
+    return Response.json({ text });
   } catch {
     return fail(504);
   }

@@ -462,7 +462,10 @@ document.getElementById("chatForm").addEventListener("submit", async (e) => {
     chatHistory.push({ role: "user", content: text }, { role: "assistant", content: answer });
     if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
   } catch (err) {
-    thinkingEl.textContent = `${t("assistant.error", { msg: err.message })}\n\n${answerFallback(text, currentReport, CURRENT_LANG)}`;
+    const label = err.message === "422"
+      ? (CURRENT_LANG === "es" ? "Verificación local" : "Local check")
+      : t("assistant.error");
+    thinkingEl.textContent = `${label}\n\n${answerFallback(text, currentReport, CURRENT_LANG)}`;
   } finally {
     input.disabled = false;
     const log = document.getElementById("chatLog");
