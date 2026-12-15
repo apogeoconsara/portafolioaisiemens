@@ -1,37 +1,17 @@
-# Power BI – Digital Finance
+# Cierre mensual | Sarahí Cruz Salazar
 
-Proyecto de Power BI (formato PBIP) con los datos del portafolio.
+Extrae el ZIP completo. Abre DigitalFinance.pbip en Power BI Desktop y pulsa Actualizar para cargar los datos de ejemplo incluidos. Conserva las carpetas Report y SemanticModel junto al archivo de proyecto.
 
-> Probado: este proyecto se abrió y funciona en Power BI Desktop. Sus archivos también se validaron
-> contra los esquemas oficiales de Microsoft. Si algo falla en tu equipo, copia el mensaje de error
-> (botón "Copiar los detalles al Portapapeles") y se corrige.
-> Importante: **extrae todo el zip** antes de abrir `DigitalFinance.pbip`.
+## Cierre mensual
 
-## Cómo abrirlo
-1. **Extrae todo el zip** (clic derecho → Extraer todo). No lo abras desde dentro del zip.
-2. En Power BI Desktop: Archivo → Opciones → Características en versión preliminar → activa
-   **"Guardar con formato de proyecto de Power BI (.pbip)"** y **"Formato de metadatos de informe de Power BI (PBIR)"**. Reinicia el programa.
-3. Abre **`DigitalFinance.pbip`** desde la carpeta extraída.
-4. Pulsa **Actualizar ahora** en la barra amarilla. Los datos ya vienen dentro del proyecto: no hace falta conexión ni copiar carpetas.
-5. Si quieres un solo archivo: Archivo → Guardar como → **.pbix**.
+La portada usa el último periodo con gastos del ejemplo de 2026. En junio el gasto fue de 427,600 USD frente a 411,500 USD de presupuesto. Manufactura explica 12,400 USD del exceso de 16,100 USD. El gráfico de tendencia muestra el semestre.
 
-## Qué trae
-**Modelo:** fico_actuals, cost_center_master, ops_kpis, inventory_mm y una tabla `Periodo` (1–12), con los datos incluidos en el propio modelo (la carpeta `datos` solo trae los CSV originales como referencia). Los datos se relacionan por centro de costo y por periodo, así que el segmentador de periodo filtra todas las gráficas.
+Tecnología registró 70,800 USD frente a un plan de 69,000 USD. Su diferencia de 1,800 USD ya está incluida en los 16,100 USD. Antes del cierre, valida la fecha efectiva del bloqueo y la autorización de la partida con Control Financiero.
 
-**Medidas:** Real, Plan, Variacion, Variacion %, Real YTD, Plan YTD, Variacion YTD %,
-Productividad, Stock, Punto de reorden, Lineas bajo reorden, y de calidad de datos:
-Partidas sin maestro, Gasto en bloqueados. `Color variacion` devuelve un color hex (verde / ámbar / rojo)
-para formato condicional.
+## Controles del semestre
 
-**Seguridad por fila (RLS):** roles `Area Manufactura` y `Area Supply Chain` (filtran por grupo de centro de costo).
-Pruébalos en Modelado → Ver como. Los accesos reales se asignan en el servicio de Power BI.
+El catálogo refleja un único estado por centro. Los controles históricos muestran partidas que coinciden con ese estado. La fecha efectiva del bloqueo requiere documentación adicional.
 
-**Página 1 · Resumen financiero:** segmentador de periodo, un titular con la conclusión (se calcula solo), 4 tarjetas y 4 gráficas. La variación % y la productividad cambian de color (verde / ámbar / rojo) y las barras de variación se pintan en rojo si pasan de +5 % y en verde si bajan de −5 %.
-**Página 2 · Calidad de datos y controles:** 3 tarjetas de hallazgos, tabla de centros de costo y acumulado del año.
-**Página 3 · Detalle por centro de costo:** elige un centro de costo en la lista y verás qué cuentas explican su gasto.
+## Detalle por cuenta
 
-Los colores del tema ya vienen incluidos en el proyecto (`tema_finanzas.json` queda solo como copia por si lo quieres usar en otros reportes).
-
-## Nota sobre los datos
-El centro de costo 4009000 no está en el maestro (aparece en blanco / "sin maestro") y el 4004000 está
-BLOCKED: son hallazgos de calidad de datos intencionales de la muestra.
+Selecciona un centro para consultar los importes por cuenta de enero a junio. Para volver al total, borra la selección.

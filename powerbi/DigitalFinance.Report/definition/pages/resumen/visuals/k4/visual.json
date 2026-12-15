@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "k4",
   "position": {
-    "x": 950,
-    "y": 85,
-    "width": 290,
-    "height": 100,
+    "x": 962,
+    "y": 104,
+    "width": 298,
+    "height": 118,
     "z": 0
   },
   "visual": {
@@ -19,14 +19,14 @@
                 "Measure": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "ops_kpis"
+                      "Entity": "fico_actuals"
                     }
                   },
-                  "Property": "Productividad"
+                  "Property": "Importe en revision"
                 }
               },
-              "queryRef": "ops_kpis.Productividad",
-              "nativeQueryRef": "Productividad"
+              "queryRef": "fico_actuals.Importe en revision",
+              "nativeQueryRef": "Importe en revision"
             }
           ]
         }
@@ -36,19 +36,41 @@
       "labels": [
         {
           "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "26D"
+                }
+              }
+            },
             "color": {
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "ops_kpis"
-                        }
-                      },
-                      "Property": "Color productividad"
+                    "Literal": {
+                      "Value": "'#914115'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -70,7 +92,56 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Productividad'"
+                  "Value": "'En centros bloqueados'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#21405A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#FFF1DE'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

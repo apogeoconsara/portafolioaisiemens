@@ -36,7 +36,7 @@ async function requestFinance(task, context, lang, question = "") {
   if (!response.ok) throw new Error(String(response.status));
   const { text } = await response.json();
   if (!text) throw new Error("empty");
-  return text;
+  return text.replace(/\*\*/g, "").replace(/^#{1,4}\s+/gm, "");
 }
 
 function generateExecutiveSummary(context, lang) {

@@ -64,7 +64,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Variaci\u00f3n ($) por elemento de costo'"
+                  "Value": "'Diferencia frente al presupuesto por cuenta · USD'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#21405A'"
+                    }
+                  }
                 }
               }
             }

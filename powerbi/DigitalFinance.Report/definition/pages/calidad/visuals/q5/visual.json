@@ -78,7 +78,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Acumulado del a\u00f1o: real vs. plan'"
+                  "Value": "'Gasto acumulado frente al plan · USD'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#21405A'"
+                    }
+                  }
                 }
               }
             }

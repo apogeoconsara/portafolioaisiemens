@@ -3,9 +3,9 @@
   "name": "g1",
   "position": {
     "x": 20,
-    "y": 200,
-    "width": 620,
-    "height": 245,
+    "y": 246,
+    "width": 610,
+    "height": 310,
     "z": 0
   },
   "visual": {
@@ -78,7 +78,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Real vs. Plan por periodo'"
+                  "Value": "'Gasto y presupuesto por mes · Enero a junio'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#21405A'"
+                    }
+                  }
                 }
               }
             }

@@ -465,6 +465,8 @@ document.getElementById("chatForm").addEventListener("submit", async (e) => {
     thinkingEl.textContent = `${t("assistant.error", { msg: err.message })}\n\n${answerFallback(text, currentReport, CURRENT_LANG)}`;
   } finally {
     input.disabled = false;
+    const log = document.getElementById("chatLog");
+    log.scrollTop = log.scrollHeight;
   }
 });
 

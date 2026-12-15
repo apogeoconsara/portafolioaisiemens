@@ -26,7 +26,8 @@
                 }
               },
               "queryRef": "cost_center_master.kostl",
-              "nativeQueryRef": "kostl"
+              "nativeQueryRef": "kostl",
+              "displayName": "Centro"
             },
             {
               "field": {
@@ -40,7 +41,8 @@
                 }
               },
               "queryRef": "cost_center_master.kostl_name",
-              "nativeQueryRef": "kostl_name"
+              "nativeQueryRef": "kostl_name",
+              "displayName": "Nombre"
             },
             {
               "field": {
@@ -54,7 +56,8 @@
                 }
               },
               "queryRef": "cost_center_master.status",
-              "nativeQueryRef": "status"
+              "nativeQueryRef": "status",
+              "displayName": "Estado"
             },
             {
               "field": {
@@ -68,7 +71,8 @@
                 }
               },
               "queryRef": "fico_actuals.Real",
-              "nativeQueryRef": "Real"
+              "nativeQueryRef": "Real",
+              "displayName": "Gasto"
             },
             {
               "field": {
@@ -82,7 +86,23 @@
                 }
               },
               "queryRef": "fico_actuals.Plan",
-              "nativeQueryRef": "Plan"
+              "nativeQueryRef": "Plan",
+              "displayName": "Plan"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fico_actuals"
+                    }
+                  },
+                  "Property": "Variacion"
+                }
+              },
+              "queryRef": "fico_actuals.Variacion",
+              "nativeQueryRef": "Variacion",
+              "displayName": "Diferencia"
             },
             {
               "field": {
@@ -96,21 +116,8 @@
                 }
               },
               "queryRef": "fico_actuals.Variacion %",
-              "nativeQueryRef": "Variacion %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "fico_actuals"
-                    }
-                  },
-                  "Property": "Real YTD"
-                }
-              },
-              "queryRef": "fico_actuals.Real YTD",
-              "nativeQueryRef": "Real YTD"
+              "nativeQueryRef": "Variacion %",
+              "displayName": "Var. %"
             }
           ]
         }
@@ -130,7 +137,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Centros de costo: estado y variaci\u00f3n'"
+                  "Value": "'Enero a junio · Estado de los centros y gasto en USD'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#21405A'"
+                    }
+                  }
                 }
               }
             }

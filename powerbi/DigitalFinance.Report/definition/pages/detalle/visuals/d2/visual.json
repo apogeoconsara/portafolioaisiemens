@@ -26,7 +26,8 @@
                 }
               },
               "queryRef": "fico_actuals.kstar_name",
-              "nativeQueryRef": "kstar_name"
+              "nativeQueryRef": "kstar_name",
+              "displayName": "Cuenta"
             },
             {
               "field": {
@@ -40,7 +41,8 @@
                 }
               },
               "queryRef": "fico_actuals.Real",
-              "nativeQueryRef": "Real"
+              "nativeQueryRef": "Real",
+              "displayName": "Gasto"
             },
             {
               "field": {
@@ -54,7 +56,8 @@
                 }
               },
               "queryRef": "fico_actuals.Plan",
-              "nativeQueryRef": "Plan"
+              "nativeQueryRef": "Plan",
+              "displayName": "Plan"
             },
             {
               "field": {
@@ -68,7 +71,8 @@
                 }
               },
               "queryRef": "fico_actuals.Variacion",
-              "nativeQueryRef": "Variacion"
+              "nativeQueryRef": "Variacion",
+              "displayName": "Diferencia"
             },
             {
               "field": {
@@ -82,7 +86,8 @@
                 }
               },
               "queryRef": "fico_actuals.Variacion %",
-              "nativeQueryRef": "Variacion %"
+              "nativeQueryRef": "Variacion %",
+              "displayName": "Var. %"
             }
           ]
         }
@@ -102,7 +107,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Qu\u00e9 cuentas explican el gasto'"
+                  "Value": "'Enero a junio · Cuentas por centro de costos en USD'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#21405A'"
+                    }
+                  }
                 }
               }
             }

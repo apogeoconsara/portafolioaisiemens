@@ -27,10 +27,39 @@ table fico_actuals
 		formatString: 0
 		displayFolder: Titulares
 
-	measure Titular = VAR n = [Centros sobre 5%] RETURN "Gasto " & FORMAT([Variacion %], "+0.0%;-0.0%") & " vs. plan · " & n & IF(n = 1, " centro supera", " centros superan") & " el plan en más de 5 %"
-		displayFolder: Titulares
+	measure 'Periodo de cierre' = CALCULATE(MAX(fico_actuals[poper]), REMOVEFILTERS(cost_center_master), REMOVEFILTERS(fico_actuals[kstar_name]))
+		displayFolder: Cierre
 
-	measure 'Color barra' = IF([Variacion %] > 0.05, "#d1373f", IF([Variacion %] < -0.05, "#1a9c63", "#0077b6"))
+	measure 'Real del mes' = VAR mes = [Periodo de cierre] RETURN CALCULATE([Real], Periodo[poper] = mes)
+		formatString: $#,0
+		displayFolder: Cierre
+
+	measure 'Plan del mes' = VAR mes = [Periodo de cierre] RETURN CALCULATE([Plan], Periodo[poper] = mes)
+		formatString: $#,0
+		displayFolder: Cierre
+
+	measure 'Diferencia del mes' = [Real del mes] - [Plan del mes]
+		formatString: $#,0;-$#,0
+		displayFolder: Cierre
+
+	measure 'Importe en revision' = CALCULATE([Real del mes], KEEPFILTERS(cost_center_master[status] = "BLOCKED")) + 0
+		formatString: $#,0
+		displayFolder: Cierre
+
+	measure 'Brecha de bloqueados' = CALCULATE([Diferencia del mes], KEEPFILTERS(cost_center_master[status] = "BLOCKED")) + 0
+		formatString: $#,0
+		displayFolder: Cierre
+
+	measure Titular = VAR mes = [Periodo de cierre] VAR pct = DIVIDE([Diferencia del mes], [Plan del mes]) RETURN "Cierre de " & FORMAT(DATE(2026, mes, 1), "mmmm yyyy", "es-MX") & "   |   " & FORMAT(pct, "+0.0%;-0.0%;0.0%") & " frente al plan   ·   USD"
+		displayFolder: Cierre
+
+	measure 'Principal variacion' = VAR lider = TOPN(1, VALUES(cost_center_master[kostl_name]), [Diferencia del mes], DESC, cost_center_master[kostl_name], ASC) VAR importe = MAXX(lider, [Diferencia del mes]) RETURN SWITCH(MAXX(lider, cost_center_master[kostl_name]), "Machining & Assembly", "Manufactura", "Warehousing & Logistics", "Suministro", "IT & Digital Services", "Tecnología", "Finance & Controlling", "Finanzas", "Sin registro maestro") & "   ·   " & FORMAT(importe, "$#,0") & " sobre el plan"
+		displayFolder: Cierre
+
+	measure 'Nota de control' = IF([Importe en revision] > 0, "Validar bloqueo y autorización   ·   Brecha " & FORMAT([Brecha de bloqueados], "$#,0"), "Sin partidas en centros bloqueados")
+		displayFolder: Cierre
+
+	measure 'Color barra' = IF(DIVIDE([Diferencia del mes], [Plan del mes]) > 0.05, "#B95221", "#007773")
 		displayFolder: Formato condicional
 
 	measure 'Partidas sin maestro' = COUNTROWS(FILTER(fico_actuals, ISBLANK(RELATED(cost_center_master[kostl]))))
@@ -40,6 +69,9 @@ table fico_actuals
 	measure 'Gasto en bloqueados' = CALCULATE([Real], cost_center_master[status] = "BLOCKED")
 		formatString: $#,0
 		displayFolder: Calidad de datos
+
+	measure 'Fuente del informe' = "Sarahí Cruz Salazar   ·   Simulación SAP FI/CO   ·   Datos de enero a junio de 2026"
+		displayFolder: Cierre
 
 	column bukrs
 		dataType: string

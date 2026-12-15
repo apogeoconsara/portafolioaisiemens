@@ -2,10 +2,10 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
   "name": "k3",
   "position": {
-    "x": 640,
-    "y": 85,
-    "width": 290,
-    "height": 100,
+    "x": 648,
+    "y": 104,
+    "width": 298,
+    "height": 118,
     "z": 0
   },
   "visual": {
@@ -22,11 +22,11 @@
                       "Entity": "fico_actuals"
                     }
                   },
-                  "Property": "Variacion %"
+                  "Property": "Diferencia del mes"
                 }
               },
-              "queryRef": "fico_actuals.Variacion %",
-              "nativeQueryRef": "Variacion %"
+              "queryRef": "fico_actuals.Diferencia del mes",
+              "nativeQueryRef": "Diferencia del mes"
             }
           ]
         }
@@ -36,19 +36,41 @@
       "labels": [
         {
           "properties": {
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "26D"
+                }
+              }
+            },
             "color": {
               "solid": {
                 "color": {
                   "expr": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "fico_actuals"
-                        }
-                      },
-                      "Property": "Color variacion"
+                    "Literal": {
+                      "Value": "'#006967'"
                     }
                   }
+                }
+              }
+            },
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "categoryLabels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
                 }
               }
             }
@@ -70,7 +92,56 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Variaci\u00f3n %'"
+                  "Value": "'Diferencia frente al plan'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#21405A'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "color": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E4F5F2'"
+                    }
+                  }
+                }
+              }
+            },
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
                 }
               }
             }

@@ -46,7 +46,25 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Centro de costo'"
+                  "Value": "'Filtrar por centro'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "12D"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#21405A'"
+                    }
+                  }
                 }
               }
             }
