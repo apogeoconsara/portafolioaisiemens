@@ -402,3 +402,19 @@ button, input, textarea { font-family: inherit; }
   .topbar p { font-size: 12px; }
   .close-actions .btn { padding: 9px; }
 }
+
+@media (min-width: 841px) and (max-height: 690px) {
+  .topnav { height: 48px; }
+  .topbar { padding-top: 10px; }
+  .view-container { padding-top: 8px; }
+  .brief { padding: 11px 20px; margin-bottom: 10px; }
+  .brief strong { font-size: 25px; }
+  .decision { padding: 14px 18px; }
+  .decision p { margin: 5px 0 8px; }
+  .exception { padding: 9px 12px; margin-bottom: 8px; }
+  .exception p { margin: 3px 0 0; }
+  .area-row { min-height: 31px; }
+  .text-action { margin-top: 12px; }
+  .page-footer { padding-top: 9px; padding-bottom: 8px; }
+  .chat-window { height: clamp(265px, calc(100vh - 195px), 420px); }
+}
