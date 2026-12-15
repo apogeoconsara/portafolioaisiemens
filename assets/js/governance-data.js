@@ -3,11 +3,11 @@
 // longer bilingual records are {en, es} pairs resolved with LV().
 
 Object.assign(I18N.en, {
-  "nav.ai": "AI",
+  "nav.ai": "Claude",
   "nav.management": "Management",
   "nav.downloads": "Downloads",
-  "ai.title": "AI summary & assistant",
-  "ai.desc": "A short management summary and a chat about the loaded data.",
+  "ai.title": "June close review",
+  "ai.desc": "FI/CO actuals and cost center master data · June 2026 · USD",
   "management.title": "Roadmap, controls & automation",
   "management.desc": "What to build next, how the data is controlled and the time automation saves.",
   "downloads.title": "Downloads & guide",
@@ -156,11 +156,11 @@ Object.assign(I18N.en, {
 });
 
 Object.assign(I18N.es, {
-  "nav.ai": "IA",
+  "nav.ai": "Claude",
   "nav.management": "Gestión",
   "nav.downloads": "Descargas",
-  "ai.title": "Resumen y asistente con IA",
-  "ai.desc": "Un resumen breve para la dirección y un chat sobre los datos cargados.",
+  "ai.title": "Revisión del cierre de junio",
+  "ai.desc": "Gastos FI/CO y catálogo de centros de costos · Junio de 2026 · USD",
   "management.title": "Roadmap, controles y automatización",
   "management.desc": "Qué construir después, cómo se controlan los datos y el tiempo que ahorra la automatización.",
   "downloads.title": "Descargas y guía",

@@ -22,18 +22,19 @@
     </div>
 
     <nav class="nav" id="nav">
-      <button class="nav-item active" data-view="pipeline" data-i18n="nav.pipeline"></button>
+      <button class="nav-item active" data-view="overview" data-i18n="nav.overview"></button>
       <button class="nav-item" data-view="dashboard" data-i18n="nav.dashboard"></button>
-      <button class="nav-item" data-view="sql" data-i18n="nav.sql"></button>
       <button class="nav-item" data-view="ai" data-i18n="nav.ai"></button>
-      <button class="nav-item" data-view="management" data-i18n="nav.management"></button>
+      <details id="toolsMenu">
+        <summary data-i18n="nav.tools"></summary>
+        <div class="tools-list">
+          <button class="nav-item" data-view="pipeline" data-i18n="nav.pipeline"></button>
+          <button class="nav-item" data-view="sql">SQL</button>
+          <button class="nav-item" data-view="management" data-i18n="nav.management"></button>
+          <button class="nav-item" data-view="downloads" data-i18n="nav.downloads"></button>
+        </div>
+      </details>
     </nav>
-
-    <button class="nav-item nav-cta" data-view="downloads" type="button">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>
-      <span data-i18n="nav.downloads"></span>
-    </button>
-
     <div class="lang-toggle" id="langToggle">
       <button class="lang-btn active" data-lang="en">EN</button>
       <button class="lang-btn" data-lang="es">ES</button>
@@ -52,19 +53,37 @@
 
     <div class="view-container">
 
-      <!-- PIPELINE -->
-      <section class="view active" data-view="pipeline" data-group="pipeline">
-        <article class="close-case" id="closeCase" hidden>
-          <div>
-            <small id="closePeriod"></small>
-            <h2 id="closeAmount"></h2>
+      <section class="view active" data-group="overview">
+        <div class="brief" id="brief">
+          <div><span data-i18n="brief.variance"></span><strong id="overage"></strong></div>
+          <div><span data-i18n="brief.actual"></span><strong id="spent"></strong></div>
+          <div><span data-i18n="brief.plan"></span><strong id="planned"></strong></div>
+        </div>
+        <div class="decision-grid">
+          <article class="decision">
+            <h2 data-i18n="brief.driver"></h2>
+            <p id="driver"></p>
+            <div id="areas"></div>
+            <button id="seeTrends" class="text-action" data-i18n="brief.more"></button>
+          </article>
+          <article class="decision" id="closeCase" hidden>
+            <h2 data-i18n="brief.check"></h2>
             <p id="closeDetail"></p>
-          </div>
-          <div class="close-actions">
-            <button class="btn" id="caseSql" data-i18n="case.sql"></button>
-            <button class="btn" id="caseNote" data-i18n="case.note"></button>
-          </div>
-        </article>
+            <div class="exception">
+              <strong id="closeAmount"></strong>
+              <span data-i18n="brief.posted"></span>
+              <p id="closeGap"></p>
+            </div>
+            <p data-i18n="brief.action"></p>
+            <div class="close-actions">
+              <button class="btn btn-ghost" id="caseSql" data-i18n="case.sql"></button>
+              <button class="btn btn-primary" id="caseNote" data-i18n="case.note"></button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view="pipeline" data-group="pipeline">
         <div class="controls-row">
           <button id="loadSampleBtn" class="btn btn-primary" data-i18n="pipeline.loadSample"></button>
           <button id="runPipelineBtn" class="btn btn-ghost" data-i18n="pipeline.run"></button>
@@ -120,29 +139,35 @@
         </div>
       </section>
 
+      <section class="view" data-group="ai">
+        <div class="ai-grid">
       <!-- INSIGHTS -->
-      <section class="view" data-view="insights" data-group="ai">
+      <div class="insights">
         <div class="section-head"><h2 data-i18n="insights.title"></h2><p data-i18n="insights.desc"></p></div>
         <div class="controls-row">
           <button id="generateInsightsBtn" class="btn btn-primary" data-i18n="insights.generate"></button>
         </div>
         <p id="insightsNote" role="status" class="muted note"></p>
         <div id="insightsBody" class="insights-body"></div>
-      </section>
+      </div>
 
       <!-- ASSISTANT -->
-      <section class="view" data-view="assistant" data-group="ai">
+      <div class="assistant">
         <div class="section-head"><h2 data-i18n="assistant.title"></h2><p data-i18n="assistant.desc"></p></div>
         <div class="chat-window">
-          <div id="chatLog" class="chat-log"></div>
+          <div role="log" id="chatLog" class="chat-log"></div>
           <div class="chat-suggestions" id="chatSuggestions"></div>
           <form id="chatForm" class="chat-form">
-            <input id="chatInput" maxlength="600" type="text" autocomplete="off">
+            <input aria-label="Chat" id="chatInput" maxlength="600" type="text" autocomplete="off">
             <button type="submit" class="btn btn-primary" data-i18n="assistant.send"></button>
           </form>
         </div>
-      </section>
+      </div>
 
+
+
+        </div>
+      </section>
 
       <!-- ROADMAP -->
       <section class="view" data-view="roadmap" data-group="management">

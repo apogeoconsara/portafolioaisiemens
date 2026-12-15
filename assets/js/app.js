@@ -8,7 +8,7 @@ let currentFinance = [];
 let currentInventory = [];
 let currentSource = "";
 let currentReport = null;
-let activeView = "pipeline";
+let activeView = "overview";
 let chatHistory = [];
 
 // ---------- i18n application ----------
@@ -31,6 +31,7 @@ function renderTopbar() {
 
 // ---------- View switching ----------
 function switchView(view) {
+  document.getElementById("toolsMenu").open = false;
   activeView = view;
   document.querySelector(".main").scrollTop = 0;
   document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === view));
@@ -129,6 +130,9 @@ async function runPipelineAnimation(animated) {
   setStepState("transform", "active");
   if (animated) await wait(delay);
   const report = computeReport(finance, inventory);
+  report.closeRows = finance.filter(row => row.month === report.kpis.latestMonth)
+    .map(row => ({...row, gap: row.actual_usd - row.budget_usd}))
+    .sort((a, b) => b.gap - a.gap);
   currentReport = report;
   renderLogLine(t("pipeline.log.transform", { cc: report.kpis.costCenterCount }));
   setStepState("transform", "done");
@@ -305,14 +309,51 @@ document.querySelectorAll(".chip[data-sql]").forEach(btn => {
 });
 
 // ---------- Month-end review ----------
+const toolsMenu = document.getElementById("toolsMenu");
+document.addEventListener("click", event => {
+  if (!toolsMenu.contains(event.target)) toolsMenu.open = false;
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape") toolsMenu.open = false;
+});
+document.getElementById("seeTrends").addEventListener("click", () => switchView("dashboard"));
+
 function renderCloseCase(report) {
-  const month = report.kpis.latestMonth;
-  const entry = currentFinance.find(row => row.month === month && row.blocked);
+  const rows = report.closeRows;
+  const latest = report.charts.budgetByMonth.at(-1);
+  const variance = latest.actual - latest.budget;
+  document.getElementById("overage").textContent = fmtUSD(variance) + "  ·  " + report.kpis.latestVariancePct.toFixed(1) + "%";
+  document.getElementById("spent").textContent = fmtUSD(latest.actual);
+  document.getElementById("planned").textContent = fmtUSD(latest.budget);
+  const labels = CURRENT_LANG === "es"
+    ? {MFG:"Manufactura", SCM:"Suministro", ITD:"Tecnología", FICO:"Finanzas"}
+    : {MFG:"Manufacturing", SCM:"Supply Chain", ITD:"IT", FICO:"Finance"};
+  const largest = rows[0];
+  document.getElementById("driver").textContent = t("brief.driverText", {
+    area: labels[largest.kostl_group] || largest.area,
+    share: Math.round(100 * largest.gap / variance)
+  });
+  const areas = document.getElementById("areas");
+  areas.replaceChildren();
+  for (const row of rows) {
+    const line = document.createElement("div");
+    line.className = "area-row";
+    const name = document.createElement("span");
+    name.textContent = labels[row.kostl_group] || row.area;
+    const bar = document.createElement("span");
+    bar.className = "bar";
+    bar.style.setProperty("--size", Math.abs(row.gap / largest.gap) * 100 + "%");
+    const amount = document.createElement("b");
+    amount.textContent = fmtUSD(row.gap);
+    line.append(name, bar, amount);
+    areas.append(line);
+  }
+  const entry = rows.find(row => row.blocked);
   document.getElementById("closeCase").hidden = !entry;
   if (!entry) return;
-  document.getElementById("closePeriod").textContent = t("case.period", { period: month });
-  document.getElementById("closeAmount").textContent = t("case.amount", { amount: fmtUSD(entry.actual_usd) });
-  document.getElementById("closeDetail").textContent = t("case.detail", { name: entry.kostl_name, id: entry.kostl });
+  document.getElementById("closeAmount").textContent = fmtUSD(entry.actual_usd);
+  document.getElementById("closeDetail").textContent = entry.kostl_name + " · " + entry.kostl;
+  document.getElementById("closeGap").textContent = t("brief.gap", {plan: fmtUSD(entry.budget_usd), gap: fmtUSD(entry.gap)});
 }
 
 document.getElementById("caseSql").addEventListener("click", () => {
@@ -339,7 +380,7 @@ function renderRuleBasedInsights(report) {
   body.innerHTML = `
     <h3 class="insights-heading">${t("insights.rule.title")}</h3>
     <ul class="insights-list">
-      ${report.insights.map(i => `<li><span class="badge ${i.level}">${t(labelKey[i.level])}:</span> ${t(i.key, i.vars)}</li>`).join("")}
+      ${report.insights.filter(i => i.level === "risk").map(i => `<li><span class="badge ${i.level}">${t(labelKey[i.level])}:</span> ${t(i.key, i.vars)}</li>`).join("")}
     </ul>
   `;
 }
@@ -392,8 +433,8 @@ function appendMessage(text, who) {
 function renderChatSuggestions() {
   const box = document.getElementById("chatSuggestions");
   const prompts = CURRENT_LANG === "es"
-    ? ["¿Dónde está el mayor riesgo de variación?", "¿Riesgo de inventario?", "¿Cómo automatiza el pipeline?", "Muéstrame una consulta SQL"]
-    : ["Where is the biggest variance risk?", "Any inventory risk?", "How does the pipeline automate this?", "Show me a SQL query"];
+    ? ["¿Los $70,800 son sobrecosto?", "¿Qué explica el exceso de junio?", "¿Qué debo validar antes de cerrar?"]
+    : ["Is $70,800 the overrun?", "What drove June's overspend?", "What should I verify before closing?"];
   box.innerHTML = prompts.map(p => `<button type="button" class="chip">${p}</button>`).join("");
   box.querySelectorAll(".chip").forEach(btn => {
     btn.addEventListener("click", () => {

@@ -320,27 +320,85 @@ button, input, textarea { font-family: inherit; }
 .section-head p { margin: 0; font-size: 12.5px; color: var(--text-dim); }
 .enable-grid { grid-template-columns: 1fr !important; }
 
-.topbar, .close-case, .close-actions {
+
+:root { --accent: #006e73; --accent-2: #00535d; --bg: #f3f6f8; }
+.topbar, .close-actions, .brief {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 12px;
 }
+.topbar, .close-actions { flex-wrap: wrap; }
 .topbar a { text-decoration: none; }
-.close-case[hidden] { display: none; }
-.close-case {
-  background: linear-gradient(105deg, #102747, #064b63);
-  color: white;
-  border-radius: var(--radius);
-  padding: 20px 24px;
-  margin-bottom: 18px;
+.nav { overflow: visible; }
+#toolsMenu { position: relative; align-self: center; }
+#toolsMenu summary { cursor: pointer; list-style: none; padding: 10px; font-size: 14px; font-weight: 600; }
+.tools-list {
+  position: absolute;
+  right: 0;
+  z-index: 10;
+  min-width: 170px;
+  padding: 6px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow);
 }
-.close-case small { color: #88e5dd; font-weight: 700; letter-spacing: .06em; }
-.close-case h2 { font-size: clamp(19px, 2vw, 26px); margin: 6px 0; color: white; }
-.close-case p { margin: 0; font-size: 14px; color: #d9ebf7; }
-.close-actions { justify-content: flex-start; }
-.close-actions .btn { background: white; color: #103451; }
-.close-actions #caseSql { background: #8deadd; }
-.close-actions .btn:hover { background: #ccf7ff; }
+.tools-list button { width: 100%; padding: 10px 14px; }
+.tools-list button:hover { background: var(--bg); }
+.brief {
+  background: linear-gradient(110deg, #0c253f, #07505b);
+  color: white;
+  padding: 20px 26px;
+  border-radius: 14px;
+  margin-bottom: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.brief div { flex: 1; }
+.brief div + div { border-left: 1px solid #ffffff42; padding-left: 5%; }
+.brief span { font-size: 14px; color: #d5eded; }
+.brief strong { display: block; margin-top: 4px; font-size: clamp(21px, 2.35vw, 32px); }
+#overage { color: #89f0d8; }
+.decision-grid, .ai-grid { display: grid; gap: 16px; grid-template-columns: 1.12fr 1fr; }
+.decision {
+  padding: 21px 24px;
+  border-radius: 14px;
+  background: white;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+}
+.decision h2 { font-size: 19px; margin: 0; }
+.decision p { margin: 7px 0 14px; color: #43556a; font-size: 14px; line-height: 1.45; }
+.area-row { display: grid; grid-template-columns: 116px 1fr 72px; align-items: center; gap: 10px; font-size: 14px; min-height: 37px; }
+.area-row b { text-align: right; font-variant-numeric: tabular-nums; }
+.bar { height: 11px; background: #edf2f5; border-radius: 4px; }
+.bar::before { display: block; content: ""; width: var(--size); background: #6a9cae; height: 100%; border-radius: inherit; }
+.area-row:first-child .bar::before { background: var(--accent); }
+.text-action { color: var(--accent); border: none; background: transparent; cursor: pointer; padding: 0; margin-top: 20px; font-weight: 700; }
+.exception { background: #fff4e3; color: #854000; padding: 14px; border-radius: 10px; margin-bottom: 12px; font-size: 14px; }
+.exception strong { display: block; font-size: 24px; }
+.exception p { margin: 4px 0 0; color: inherit; font-size: 13px; }
+.close-actions { justify-content: flex-start; gap: 8px; }
 #sqlNote { margin: 0 0 10px; }
+.ai-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr); }
+.chat-window { height: clamp(320px, 51vh, 480px); }
+.chat-form input { min-width: 0; }
+.insights-list li { line-height: 1.5; font-size: 14px; }
+@media (max-width: 840px) {
+  .topnav { height: auto; flex-wrap: wrap; padding: 8px 14px 0; gap: 6px; justify-content: space-between; }
+  .nav { flex-basis: 100%; order: 3; justify-content: space-between; }
+  .nav .nav-item, #toolsMenu summary { padding: 10px 6px; font-size: 13px; }
+  .decision-grid, .ai-grid { grid-template-columns: minmax(0, 1fr); }
+  .assistant { grid-row: 1; }
+  .topbar, .view-container { padding: 14px 14px 0; }
+  .decision { padding: 16px; }
+}
+@media (max-width: 610px) {
+  .brief { padding: 14px 16px; flex-wrap: wrap; }
+  .brief div:first-child { flex-basis: 100%; }
+  .brief div:nth-child(2) { border: 0; padding: 0; }
+  .area-row { grid-template-columns: 105px 1fr 60px; gap: 5px; font-size: 13px; }
+  .topbar h1 { font-size: 19px; }
+  .topbar p { font-size: 12px; }
+  .close-actions .btn { padding: 9px; }
+}

@@ -7,6 +7,30 @@ function normalize(s) {
 
 const FALLBACK_RULES = [
   {
+    keywords: ["70,800", "70800", "cerrar", "before closing"],
+    answer: (report, lang) => {
+      const row = report.closeRows.find(r => r.blocked);
+      if (!row) return null;
+      const amount = fmtUSD(row.actual_usd);
+      const gap = fmtUSD(row.gap);
+      return lang === "es"
+        ? `El registro de ${amount} en ${row.kostl} supera el plan en ${gap}. Verifica la fecha de bloqueo y la autorización con Control Financiero.`
+        : `The ${amount} posting on ${row.kostl} exceeds plan by ${gap}. Check the block date and approval with Controlling.`;
+    }
+  },
+  {
+    keywords: ["what drove", "exceso de junio"],
+    answer: (report, lang) => {
+      const row = report.closeRows[0];
+      const month = report.charts.budgetByMonth.at(-1);
+      const gap = month.actual - month.budget;
+      const share = Math.round(row.gap / gap * 100);
+      return lang === "es"
+        ? `${row.kostl_name} explica ${fmtUSD(row.gap)} de los ${fmtUSD(gap)} de exceso (${share}%).`
+        : `${row.area} accounts for ${fmtUSD(row.gap)} of the ${fmtUSD(gap)} overrun (${share}%).`;
+    }
+  },
+  {
     keywords: ["unmastered", "master data", "no maestread", "sin maestro", "governance", "gobierno", "blocked", "bloquead"],
     answer: (report, lang) => {
       const flagged = report.charts.varianceByCC.filter(v => v.unmastered || v.blocked);
