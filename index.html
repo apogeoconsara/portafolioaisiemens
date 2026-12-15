@@ -47,12 +47,24 @@
         <h1 id="viewTitle"></h1>
         <p id="viewDesc"></p>
       </div>
+      <a class="btn btn-primary" href="entregables/PowerBI_DigitalFinance.zip" download data-i18n="case.download"></a>
     </div>
 
     <div class="view-container">
 
       <!-- PIPELINE -->
       <section class="view active" data-view="pipeline" data-group="pipeline">
+        <article class="close-case" id="closeCase" hidden>
+          <div>
+            <small id="closePeriod"></small>
+            <h2 id="closeAmount"></h2>
+            <p id="closeDetail"></p>
+          </div>
+          <div class="close-actions">
+            <button class="btn" id="caseSql" data-i18n="case.sql"></button>
+            <button class="btn" id="caseNote" data-i18n="case.note"></button>
+          </div>
+        </article>
         <div class="controls-row">
           <button id="loadSampleBtn" class="btn btn-primary" data-i18n="pipeline.loadSample"></button>
           <button id="runPipelineBtn" class="btn btn-ghost" data-i18n="pipeline.run"></button>
@@ -103,7 +115,7 @@
           <button id="runSqlBtn" class="btn btn-primary" data-i18n="sql.run"></button>
           <span id="sqlStatus" class="data-status"></span>
         </div>
-        <div class="sql-result-wrap">
+        <button class="btn btn-ghost" id="sqlNote" data-i18n="case.note"></button><div class="sql-result-wrap">
           <table class="sql-result" id="sqlResult"></table>
         </div>
       </section>
@@ -114,7 +126,7 @@
         <div class="controls-row">
           <button id="generateInsightsBtn" class="btn btn-primary" data-i18n="insights.generate"></button>
         </div>
-        <p id="insightsNote" class="muted note"></p>
+        <p id="insightsNote" role="status" class="muted note"></p>
         <div id="insightsBody" class="insights-body"></div>
       </section>
 
@@ -125,7 +137,7 @@
           <div id="chatLog" class="chat-log"></div>
           <div class="chat-suggestions" id="chatSuggestions"></div>
           <form id="chatForm" class="chat-form">
-            <input id="chatInput" type="text" autocomplete="off">
+            <input id="chatInput" maxlength="600" type="text" autocomplete="off">
             <button type="submit" class="btn btn-primary" data-i18n="assistant.send"></button>
           </form>
         </div>

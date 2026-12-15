@@ -78,13 +78,11 @@ All three files can be downloaded from the **Guide & Downloads** tab of the publ
   two row-level-security roles) and a 3-page report (summary, data quality and cost-center detail) with traffic-light colors, a calculated headline and an embedded theme. The data is embedded in the model, so nothing else is needed to open it. See `powerbi/LEEME.md` to open it.
   Opened and tested in Power BI Desktop.
 
-## Using the Claude API tabs
+## Claude on Netlify
 
-Click **Connect Claude API** in the sidebar and paste an Anthropic API key. The key is
-kept only in this browser tab (memory, or `sessionStorage` if you check "remember"), and
-is sent directly to `api.anthropic.com` — this page has no server of its own to send it
-to. This direct-from-browser pattern (`anthropic-dangerous-direct-browser-access` header)
-is meant for demos/prototyping, not production use.
+Set ANTHROPIC_API_KEY for Functions in Production and Deploy Previews. Redeploy after changing it.
+The optional ANTHROPIC_MODEL overrides the default Haiku model. The browser sends the sample
+report and user question to /api/finance on demand. Local static previews use rule-based fallback.
 
 ## Structure
 

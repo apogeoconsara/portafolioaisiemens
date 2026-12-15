@@ -32,6 +32,7 @@ function renderTopbar() {
 // ---------- View switching ----------
 function switchView(view) {
   activeView = view;
+  document.querySelector(".main").scrollTop = 0;
   document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("active", b.dataset.view === view));
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("active", s.dataset.group === view));
   renderTopbar();
@@ -303,11 +304,37 @@ document.querySelectorAll(".chip[data-sql]").forEach(btn => {
   });
 });
 
+// ---------- Month-end review ----------
+function renderCloseCase(report) {
+  const month = report.kpis.latestMonth;
+  const entry = currentFinance.find(row => row.month === month && row.blocked);
+  document.getElementById("closeCase").hidden = !entry;
+  if (!entry) return;
+  document.getElementById("closePeriod").textContent = t("case.period", { period: month });
+  document.getElementById("closeAmount").textContent = t("case.amount", { amount: fmtUSD(entry.actual_usd) });
+  document.getElementById("closeDetail").textContent = t("case.detail", { name: entry.kostl_name, id: entry.kostl });
+}
+
+document.getElementById("caseSql").addEventListener("click", () => {
+  const [year, period] = currentReport.kpis.latestMonth.split("-").map(Number);
+  document.getElementById("sqlInput").value = `SELECT a.kostl, m.kostl_name, m.status, a.gjahr, a.poper, a.actual_amount, a.waers
+FROM fico_actuals a
+JOIN cost_center_master m ON a.kokrs = m.kokrs AND a.kostl = m.kostl AND a.bukrs = m.bukrs
+WHERE m.status = 'BLOCKED' AND a.gjahr = ${year} AND a.poper = ${period};`;
+  switchView("sql");
+  runSqlQuery();
+});
+
+for (const id of ["caseNote", "sqlNote"]) {
+  document.getElementById(id).addEventListener("click", () => switchView("ai"));
+}
+
 // ---------- Insights ----------
 function renderRuleBasedInsights(report) {
   const body = document.getElementById("insightsBody");
   const note = document.getElementById("insightsNote");
-  note.textContent = getApiKey() ? "" : t("insights.fallbackNote");
+  renderCloseCase(report);
+  note.textContent = "";
   const labelKey = { risk: "insights.risk", watch: "insights.watch", ok: "insights.ok" };
   body.innerHTML = `
     <h3 class="insights-heading">${t("insights.rule.title")}</h3>
@@ -322,26 +349,32 @@ document.getElementById("generateInsightsBtn").addEventListener("click", async (
   const note = document.getElementById("insightsNote");
   const body = document.getElementById("insightsBody");
 
-  if (!getApiKey()) {
-    note.textContent = t("insights.fallbackNote");
-    renderRuleBasedInsights(currentReport);
-    return;
-  }
-
+  const button = document.getElementById("generateInsightsBtn");
+  button.disabled = true;
+  const lang = CURRENT_LANG;
+  const report = currentReport;
   note.textContent = t("insights.generating");
   try {
     const ctx = buildDataContext(currentReport, currentActuals.length);
     const summary = await generateExecutiveSummary(ctx, CURRENT_LANG);
+    if (lang !== CURRENT_LANG || report !== currentReport) return;
     note.textContent = "";
-    body.innerHTML = `
-      <h3 class="insights-heading">${t("insights.ai.title")}</h3>
-      <ul class="insights-list ai">
-        ${summary.split("\n").filter(l => l.trim()).map(l => `<li>${l.replace(/^-\s*/, "")}</li>`).join("")}
-      </ul>
-    `;
-  } catch (err) {
-    note.textContent = t("insights.error", { msg: err.message });
+    const heading = document.createElement("h3");
+    heading.className = "insights-heading";
+    heading.textContent = t("insights.ai.title");
+    const list = document.createElement("ul");
+    list.className = "insights-list ai";
+    for (const line of summary.split("\n").filter(l => l.trim())) {
+      const item = document.createElement("li");
+      item.textContent = line.replace(/^[-•]\s*/, "");
+      list.appendChild(item);
+    }
+    body.replaceChildren(heading, list);
+  } catch {
     renderRuleBasedInsights(currentReport);
+    note.textContent = t("insights.error");
+  } finally {
+    button.disabled = false;
   }
 });
 
@@ -374,25 +407,23 @@ document.getElementById("chatForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const input = document.getElementById("chatInput");
   const text = input.value.trim();
-  if (!text || !currentReport) return;
+  if (!text || !currentReport || input.disabled) return;
+  input.disabled = true;
   appendMessage(text, "user");
   input.value = "";
 
   const thinkingEl = appendMessage(t("assistant.thinking"), "bot");
 
-  if (!getApiKey()) {
-    thinkingEl.textContent = answerFallback(text, currentReport, CURRENT_LANG);
-    return;
-  }
-
   try {
     const ctx = buildDataContext(currentReport, currentActuals.length);
     const answer = await chatWithAssistant(text, ctx, CURRENT_LANG, chatHistory);
-    thinkingEl.textContent = answer;
+    thinkingEl.textContent = "Claude · " + answer;
     chatHistory.push({ role: "user", content: text }, { role: "assistant", content: answer });
     if (chatHistory.length > 12) chatHistory = chatHistory.slice(-12);
   } catch (err) {
     thinkingEl.textContent = `${t("assistant.error", { msg: err.message })}\n\n${answerFallback(text, currentReport, CURRENT_LANG)}`;
+  } finally {
+    input.disabled = false;
   }
 });
 
